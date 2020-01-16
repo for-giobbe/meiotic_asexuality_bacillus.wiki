@@ -49,8 +49,9 @@ Here are some one-liners I used throughout this project:
    done; rm tmp.lst``
 
    ``grep -A 1 -w -f BRO.unique_transcripts.lst BRO.blastp_filtered_transcripts.nuc.ol.fasta >> 
-   BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta
-   grep -A 1 -w -f BRO.best_duplicates.lst BRO.blastp_filtered_transcripts.nuc.ol.fasta >> 
+   BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta``
+
+   ``grep -A 1 -w -f BRO.best_duplicates.lst BRO.blastp_filtered_transcripts.nuc.ol.fasta >> 
    BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta``
 
    ``grep -A 1 -w -f BGM.unique_transcripts.lst BGM.blastp_filtered_transcripts.pep.ol.fasta >> 
