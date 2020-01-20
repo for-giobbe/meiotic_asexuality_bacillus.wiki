@@ -80,3 +80,7 @@ Here are some one-liners I used throughout this project:
 * trinity align_and_estimate_abundance:
 
   ``for i in $(ll ../raw_reads/*.gz | awk -F "/" '{print $3}' | awk -F "_" '{print $1"_"$2"_"$3"_"$4}' | sort -u);  do species=$(echo $i | awk -F "_" '{print $1}')  echo "../../Miniconda3_x86_64/opt/trinity-2.4.0/util/align_and_estimate_abundance.pl --seqType fq --left "../raw_reads/"$i"_1.fastq.gz" --right "../raw_reads/"$i"_2.fastq.gz" --transcripts $species".def.nuc.fa" --est_method RSEM  --aln_method bowtie2 --trinity_mode --output_dir $i --prep_reference"  done``<br/>
+
+* reformat alignements for BASE:
+
+  ``for i in *aln; do name=$(echo $i | awk -F "." '{print $1}'); echo $name; while read line; do if echo $line | grep ">"; then echo ">"$line | awk -F "_" '{print ">"$NF}' >> $name".ref.mafft.n.aln"; else echo $line >> $name".ref.mafft.n.aln"; fi; done < $i; done``<br/>
