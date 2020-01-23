@@ -69,13 +69,23 @@ Here are some one-liners I used throughout this project:
 
   ``for i in $(ls); do echo $i $(find $i -type f | wc -l); done | awk -F' ' '{sum+=$NF;} END{print sum;}'``<br/><br/><br/>
 
-* JC corrected distance:
+* JC corrected distance (5sp):
 
   ``for i in *.mafft.n.aln; do distmat -sequence $i -nucmethod 1 -outfile $i".distances"; done``<br/>
   ``for i in *distances; do sed '10q;d' $i | awk '{print $2}'; done > BRO-BGM.distances``<br/>
   ``for i in *distances; do sed '9q;d' $i | awk '{print $3}'; done > BAT-BGM.distances``<br/>
   ``for i in *distances; do sed '9q;d' $i | awk '{print $2}'; done > BAT-BRO.distances``<br/>
   ``for i in *distances; do sed '12q;d' $i | awk '{print $2}'; done > TGE-TPA.distances``<br/>
+
+* JC corrected distance (4sp):
+
+  ``for i in *.mafft.n.aln; do distmat -sequence $i -nucmethod 1 -outfile $i".distances"; done``<br/>
+  ``for i in *distances; do sed '10q;d' $i | awk '{print $2}'; done > BRO-BGM.distances``<br/>
+  ``for i in *distances; do sed '9q;d' $i | awk '{print $3}'; done > BAT-BGM.distances``<br/>
+  ``for i in *distances; do sed '9q;d' $i | awk '{print $2}'; done > BAT-BRO.distances``<br/>
+  ``for i in *distances; do sed '9q;d' $i | awk '{print $4}'; done > BAT-PHY.distances``<br/>
+  ``for i in *distances; do sed '10q;d' $i | awk '{print $3}'; done > BRO-PHY.distances``<br/>
+  ``for i in *distances; do sed '11q;d' $i | awk '{print $2}'; done > BGM-PHY.distances``<br/>
 
 * trinity align_and_estimate_abundance:
 
