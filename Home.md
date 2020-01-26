@@ -96,7 +96,7 @@ Here are some one-liners I used throughout this project:
   ``for i in *aln; do name=$(echo $i | awk -F "." '{print $1}'); echo $name; while read line; do if echo $line | grep ">"; then echo ">"$line | awk -F "_" '{print ">"$NF}' >> $name".ref.mafft.n.aln"; else echo $line >> $name".ref.mafft.n.aln"; fi; done < $i; done``<br/><br/><br/>
 
 
-* extract UTRs:
+* extract UTRs & calculate GC:
 
   ``sed -i 's/>//g' BAT.unique.annotations
 sed "s/\.p[0-9]..//g" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta > BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref
