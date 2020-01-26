@@ -98,18 +98,26 @@ Here are some one-liners I used throughout this project:
 
 * extract UTRs:
 
-  ``grep ">" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BAT.unique.annotations
-sed -i 's/>//g' BAT.unique.annotations
+  ``sed -i 's/>//g' BAT.unique.annotations
+sed "s/\.p[0-9]..//g" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta > BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref
 grep -wf BAT.unique.annotations BAT.final.raw.transdecoder.gff3 > BAT.unique.gff3
-bedtools getfasta -fi BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref -bed BAT.unique.gff3 -split -name > BAT.features.fasta``<br/>
+bedtools getfasta -fi BAT.fasta -bed BAT.unique.gff3 -split -name > BAT.features.fasta
+grep -A 1 "UTR" BAT.features.fasta > BAT.utr.fasta
+sed -i 's/\:[0-9]*-[0-9]*//g' BAT.utr.fasta 
+infoseq -auto -pgc BAT.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BAT.utr.gc``<br/>
 
   ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations
 sed -i 's/>//g' BRO.unique.annotations
 grep -wf BRO.unique.annotations BRO.final.raw.transdecoder.gff3 > BRO.unique.gff3
-bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta``<br/>
+bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta
+grep -A 1 "UTR" BRO.features.fasta > BRO.utr.fasta
+sed -i 's/\:[0-9]*-[0-9]*//g' BRO.utr.fasta 
+infoseq -auto -pgc BRO.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.utr.gc``<br/>
 
   ``grep ">" BGM.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BGM.unique.annotations
 sed -i 's/>//g' BGM.unique.annotations
 grep -wf BGM.unique.annotations BGM.final.raw.transdecoder.gff3 > BGM.unique.gff3
 bedtools getfasta -fi BGM.fasta -bed BGM.unique.gff3 -split -name > BGM.features.fasta
-grep -A 1 "UTR" BGM.features.fasta > BGM.utr.fasta``<br/><br/><br/>
+grep -A 1 "UTR" BGM.features.fasta > BGM.utr.fasta
+sed -i 's/\:[0-9]*-[0-9]*//g' BGM.utr.fasta 
+infoseq -auto -pgc BGM.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BGM.utr.gc``<br/><br/><br/>
