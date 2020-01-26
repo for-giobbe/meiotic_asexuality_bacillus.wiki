@@ -94,3 +94,22 @@ Here are some one-liners I used throughout this project:
 * reformat alignements for BASE:
 
   ``for i in *aln; do name=$(echo $i | awk -F "." '{print $1}'); echo $name; while read line; do if echo $line | grep ">"; then echo ">"$line | awk -F "_" '{print ">"$NF}' >> $name".ref.mafft.n.aln"; else echo $line >> $name".ref.mafft.n.aln"; fi; done < $i; done``<br/><br/><br/>
+
+
+* extract UTRs:
+
+  ``grep ">" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BAT.unique.annotations
+sed -i 's/>//g' BAT.unique.annotations
+grep -wf BAT.unique.annotations BAT.final.raw.transdecoder.gff3 > BAT.unique.gff3
+bedtools getfasta -fi BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref -bed BAT.unique.gff3 -split -name > BAT.features.fasta``<br/>
+
+  ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations
+sed -i 's/>//g' BRO.unique.annotations
+grep -wf BRO.unique.annotations BRO.final.raw.transdecoder.gff3 > BRO.unique.gff3
+bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta``<br/>
+
+  ``grep ">" BGM.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BGM.unique.annotations
+sed -i 's/>//g' BGM.unique.annotations
+grep -wf BGM.unique.annotations BGM.final.raw.transdecoder.gff3 > BGM.unique.gff3
+bedtools getfasta -fi BGM.fasta -bed BGM.unique.gff3 -split -name > BGM.features.fasta
+grep -A 1 "UTR" BGM.features.fasta > BGM.utr.fasta``<br/><br/><br/>
