@@ -5,6 +5,11 @@ Here are some one-liners I used throughout this project:
 
   ``awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < input.interleaved.fasta > output.oneliner.fasta``<br/><br/><br/>
 
+
+* remove empty lines from file
+
+  ``sed -i '/^[[:space:]]*$/d' file``<br/><br/><br/>
+
 * extract sequences over 1000bp
 
   ``seqkit seq -m 1000 input.fasta > output.fasta``<br/><br/><br/>
