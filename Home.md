@@ -98,22 +98,13 @@ Here are some one-liners I used throughout this project:
 
 * extract UTRs & calculate GC:
 
-  ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations
-sed -i 's/>//g' BRO.unique.annotations
-grep -wf BRO.unique.annotations BRO.final.raw.transdecoder.gff3 > BRO.unique.gff3
-bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta
-grep -A 1 "five" BRO.features.fasta > BRO.five.utr.fasta
-grep -A 1 "thre" BRO.features.fasta > BRO.thre.utr.fasta
-sed -i 's/\:[0-9]*-[0-9]*//g' BRO.five.utr.fasta
-sed -i 's/\:[0-9]*-[0-9]*//g' BRO.thre.utr.fasta``
-``infoseq -auto -pgc BRO.thre.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.thre.utr.gc``<br/>
-``infoseq -auto -pgc BRO.five.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.five.utr.gc``<br/>
-
-
-  ``grep ">" BGM.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BGM.unique.annotations
-sed -i 's/>//g' BGM.unique.annotations
-grep -wf BGM.unique.annotations BGM.final.raw.transdecoder.gff3 > BGM.unique.gff3
-bedtools getfasta -fi BGM.fasta -bed BGM.unique.gff3 -split -name > BGM.features.fasta
-grep -A 1 "UTR" BGM.features.fasta > BGM.utr.fasta
-sed -i 's/\:[0-9]*-[0-9]*//g' BGM.utr.fasta 
-infoseq -auto -pgc BGM.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BGM.utr.gc``<br/><br/><br/>
+  ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations``<br/>
+``sed -i 's/>//g' BRO.unique.annotations``<br/>
+``grep -wf BRO.unique.annotations BRO.final.raw.transdecoder.gff3 > BRO.unique.gff3``<br/>
+``bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta``<br/>
+``grep -A 1 "five" BRO.features.fasta > BRO.five.utr.fasta``<br/>
+``grep -A 1 "thre" BRO.features.fasta > BRO.thre.utr.fasta``<br/>
+``sed -i 's/\:[0-9]*-[0-9]*//g' BRO.five.utr.fasta``<br/>
+``sed -i 's/\:[0-9]*-[0-9]*//g' BRO.thre.utr.fasta``<br/>
+``infoseq -auto -pgc BRO.thre.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.thre.utr.gc``<br/>
+``infoseq -auto -pgc BRO.five.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.five.utr.gc``<br/>
