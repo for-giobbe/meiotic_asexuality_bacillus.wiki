@@ -98,21 +98,17 @@ Here are some one-liners I used throughout this project:
 
 * extract UTRs & calculate GC:
 
-  ``sed -i 's/>//g' BAT.unique.annotations
-sed "s/\.p[0-9]..//g" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta > BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref ``<br/>
-grep -wf BAT.unique.annotations BAT.final.raw.transdecoder.gff3 > BAT.unique.gff3 ``<br/>
-bedtools getfasta -fi BAT.fasta -bed BAT.unique.gff3 -split -name > BAT.features.fasta ``<br/>
-grep -A 1 "UTR" BAT.features.fasta > BAT.utr.fasta ``<br/>
-sed -i 's/\:[0-9]*-[0-9]*//g' BAT.utr.fasta ``<br/>
-infoseq -auto -pgc BAT.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BAT.utr.gc``<br/>
-
   ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations
 sed -i 's/>//g' BRO.unique.annotations
 grep -wf BRO.unique.annotations BRO.final.raw.transdecoder.gff3 > BRO.unique.gff3
 bedtools getfasta -fi BRO.fasta -bed BRO.unique.gff3 -split -name > BRO.features.fasta
-grep -A 1 "UTR" BRO.features.fasta > BRO.utr.fasta
-sed -i 's/\:[0-9]*-[0-9]*//g' BRO.utr.fasta 
-infoseq -auto -pgc BRO.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.utr.gc``<br/>
+grep -A 1 "five" BRO.features.fasta > BRO.five.utr.fasta
+grep -A 1 "thre" BRO.features.fasta > BRO.thre.utr.fasta
+sed -i 's/\:[0-9]*-[0-9]*//g' BRO.five.utr.fasta
+sed -i 's/\:[0-9]*-[0-9]*//g' BRO.thre.utr.fasta``
+``infoseq -auto -pgc BRO.thre.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.thre.utr.gc``<br/>
+``infoseq -auto -pgc BRO.five.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.five.utr.gc``<br/>
+
 
   ``grep ">" BGM.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BGM.unique.annotations
 sed -i 's/>//g' BGM.unique.annotations
