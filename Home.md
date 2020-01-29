@@ -99,11 +99,11 @@ Here are some one-liners I used throughout this project:
 * extract UTRs & calculate GC:
 
   ``sed -i 's/>//g' BAT.unique.annotations
-sed "s/\.p[0-9]..//g" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta > BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref <br/>
-grep -wf BAT.unique.annotations BAT.final.raw.transdecoder.gff3 > BAT.unique.gff3 <br/>
-bedtools getfasta -fi BAT.fasta -bed BAT.unique.gff3 -split -name > BAT.features.fasta <br/>
-grep -A 1 "UTR" BAT.features.fasta > BAT.utr.fasta <br/>
-sed -i 's/\:[0-9]*-[0-9]*//g' BAT.utr.fasta <br/>
+sed "s/\.p[0-9]..//g" BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta > BAT.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta.ref ``<br/>
+grep -wf BAT.unique.annotations BAT.final.raw.transdecoder.gff3 > BAT.unique.gff3 ``<br/>
+bedtools getfasta -fi BAT.fasta -bed BAT.unique.gff3 -split -name > BAT.features.fasta ``<br/>
+grep -A 1 "UTR" BAT.features.fasta > BAT.utr.fasta ``<br/>
+sed -i 's/\:[0-9]*-[0-9]*//g' BAT.utr.fasta ``<br/>
 infoseq -auto -pgc BAT.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BAT.utr.gc``<br/>
 
   ``grep ">" BRO.blastp_filtered_transcripts.nuc.ol.nonredundant.fasta | awk '{print $1}' > BRO.unique.annotations
