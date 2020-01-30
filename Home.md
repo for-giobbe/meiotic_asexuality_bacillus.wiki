@@ -1,6 +1,14 @@
 Here are some one-liners I used throughout this project:
 <br/><br/><br/>
 
+* calculate mean of a column (no floats)
+
+  ``awk '{ total += $2 } END { print total/NR }' file``<br/><br/><br/>
+
+* sum elements of a column
+
+  ``awk '{s+=$1} END {print s}' file``<br/><br/><br/>
+
 * from interleaved to linearized fasta
 
   ``awk '/^>/ {printf("\n%s\n",$0);next; } { printf("%s",$0);}  END {printf("\n");}' < input.interleaved.fasta > output.oneliner.fasta``<br/><br/><br/>
