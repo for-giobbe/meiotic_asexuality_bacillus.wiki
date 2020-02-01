@@ -1,6 +1,10 @@
 Here are some one-liners I used throughout this project:
 <br/><br/><br/>
 
+* print a file except the first line (header)
+
+  ``tail -n +2 file``<br/><br/><br/>
+
 * calculate mean of a column (no floats)
 
   ``awk '{ total += $2 } END { print total/NR }' file``<br/><br/><br/>
