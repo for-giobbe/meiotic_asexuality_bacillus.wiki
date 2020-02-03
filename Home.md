@@ -125,3 +125,7 @@ Here are some one-liners I used throughout this project:
 ``sed -i 's/\:[0-9]*-[0-9]*//g' BRO.thre.utr.fasta``<br/>
 ``infoseq -auto -pgc BRO.thre.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.thre.utr.gc``<br/>
 ``infoseq -auto -pgc BRO.five.utr.fasta | awk -F " " '{print $1" "$7}' | awk -F ":" '{print $4}' | tail -n +2 > BRO.five.utr.gc``<br/>
+
+ * extract UTRs & calculate GC:
+
+  ``while read line; do OG=$(echo $line | awk '{print $NF}'); BGM_pval=$(echo $line | awk '{print $16}');bBGM_pval=$( printf '%.40f' $BGM_pval); BAT_pval=$(echo $line | awk '{print $8}'); bBAT_pval=$( printf '%.40f' $BAT_pval); if (( $(echo "$bBGM_pval > 0.005" | bc -l) )) && (( $(echo "$bBAT_pval < 0.005" | bc -l) )); then echo $OG; fi; done < orthogroups-de_with_m.tab``<br/><br/><br/>
