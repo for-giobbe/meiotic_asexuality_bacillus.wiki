@@ -1,6 +1,11 @@
 Here are some one-liners I used throughout this project:
 <br/><br/><br/>
 
+
+* count number of homozygous, heterozygous in vcf:
+
+  ``cat BGM.def.recode.vcf | awk -v OFS="\t" '$1 !~ "^#" {hom_ref = 0; hom_alt = 0; het = 0; unident = 0;for(i=10;i<=NF;i++) { if($i ~ /^0\/0/) hom_ref++ ; else if($i ~ /^1\/1/) hom_alt++;  else if($i ~ /^\.\/\./) unident++; else if($i ~ /^0\/1/ ||  /^1\/0/) het++; } print $1, hom_ref, hom_alt, het, unident}' | awk -F '\t' '{s+=$3} END {print s}'``<br/><br/><br/>
+
 * print a file except the first line (header)
 
   ``tail -n +2 file``<br/><br/><br/>
